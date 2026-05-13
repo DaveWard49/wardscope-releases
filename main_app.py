@@ -17,12 +17,14 @@ from media_viewer_dialog import MediaViewerDialog
 
 
 # GROK FIX #5: Setup logging system
+_log_dir = os.path.join(os.environ.get('APPDATA', os.path.expanduser('~')), 'WardScope')
+os.makedirs(_log_dir, exist_ok=True)
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
         logging.StreamHandler(),  # Console output
-        logging.FileHandler(os.path.join(os.environ.get('APPDATA', os.path.expanduser('~')), 'WardScope', 'WardScope.log'))  # File output
+        logging.FileHandler(os.path.join(_log_dir, 'WardScope.log'))  # File output
     ]
 )
 logger = logging.getLogger('WardScope')
