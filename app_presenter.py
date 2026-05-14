@@ -231,7 +231,38 @@ class AppPresenter(QObject):
             'hu': 'Magyar',
             'cs': 'Čeština', 
             'uk': 'Українська', 
-            'fa': 'فارسی'
+            'fa': 'فارسی',
+            'af': 'Afrikaans',
+            'az': 'Azərbaycan',
+            'bg': 'Български',
+            'bn': 'বাংলা',
+            'ceb': 'Cebuano',
+            'cy': 'Cymraeg',
+            'et': 'Eesti',
+            'eu': 'Euskara',
+            'ga': 'Gaeilge',
+            'gl': 'Galego',
+            'gu': 'ગુજરાતી',
+            'he': 'עברית',
+            'hr': 'Hrvatski',
+            'hy': 'Հայերեն',
+            'is': 'Íslenska',
+            'ka': 'ქართული',
+            'lt': 'Lietuvių',
+            'lv': 'Latviešu',
+            'mr': 'मराठी',
+            'ms': 'Bahasa Melayu',
+            'mt': 'Malti',
+            'no': 'Norsk',
+            'ps': 'پښتو',
+            'sk': 'Slovenčina',
+            'sl': 'Slovenščina',
+            'sr': 'Српски',
+            'ta': 'தமிழ்',
+            'tl': 'Filipino',
+            'ur': 'اردو',
+            'zh-TW': '繁體中文',
+'zh': '中文'
         }
         
     def switch_language(self, lang_name):
@@ -757,9 +788,16 @@ class AppPresenter(QObject):
                self.is_saving_mode = False
                self.view.update_utility_button_styles()
                return
-               
+
+        # If Peak Hold is active, save the peak trace as the main spectrum
+        peak_hold_active = self.model.core_analyzer.peak_hold_mode != "Off"
+        if peak_hold_active and peak_output is not None:
+            y_db_to_save = peak_output
+        else:
+            y_db_to_save = y_db
+
         success, message = self.model.core_analyzer.save_signature(
-            slot_id, title, description, (xf, y_db, peak_output), color_hex,
+            slot_id, title, description, (xf, y_db_to_save, peak_output), color_hex,
             gps_data=gps_data, media_files=media_files
         )
         
@@ -2033,4 +2071,5 @@ class AppPresenter(QObject):
         wsp_data = {'memory': memory_data}
         
         return self.wsp_handler.check_media_files_exist(wsp_data)
+
 
