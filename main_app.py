@@ -7518,10 +7518,6 @@ class MainWindow(QMainWindow):
         self.presenter.can_save_in_current_stopped_session = False
         self.presenter.model.core_analyzer.reset_state() # Clear peak hold/smoothing on start
 
-        # main_app.py (Modifications inside toggle_audio_stream)
-
-# ... inside the "START" block, near the end:
-
         # CRITICAL FIX 3: Ensure AudioThread instantiation uses corrected signature (already present, good)
         
         # Create and configure audio thread
