@@ -7708,13 +7708,21 @@ class MainWindow(QMainWindow):
         devices = self.presenter.sweep_audio_devices()
         self.device_combo.blockSignals(True)
         self.device_combo.clear()
-        
-        default_index = 0
-        for i in range(self.device_combo.count()):
-            if self.device_combo.itemData(i) == self.presenter.model.device_index:
+
+        default_index = -1
+        for i, dev in enumerate(devices):
+            self.device_combo.addItem(dev['name'], dev['index'])
+            if dev['index'] == self.presenter.model.device_index:
                 default_index = i
-                break
+
         self.device_combo.setCurrentIndex(default_index)
+
+        if default_index != -1:
+            self.presenter.select_device_input(
+                self.device_combo.itemData(default_index),
+                self.device_combo.itemText(default_index)
+            )
+
         self.device_combo.blockSignals(False)
     # CRITICAL FIX: Restore missing UI Row creation methods
     # main_app.py (Insert these methods inside the MainWindow class)
